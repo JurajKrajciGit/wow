@@ -7,8 +7,19 @@ A personal, static dashboard inspired by [Raid Consumable Demand](https://kompic
 - Consumables: finished price, previous check, complete reagent cost, savings and buy/commission advice.
 - Price history: one dated column per saved check, including repeated scans and missing observations.
 - Materials: only the herbs, fish, vials and dust required for my selected items.
+- Raid gear: 23 Phase 1 encounters, overlapping biomes, creature types, conditional mage swaps and boss-specific indexed usage evidence.
 - Sources: observation time and underlying auction scan time, displayed in Europe/Prague.
 - Cost settings: optional alchemist fee and vendor reagent prices, stored only in your browser.
+
+## Raid gear research
+
+The **Raid gear** tab reads [raids.json](./site/data/raids.json), separately from the price collector and consumable selection. It covers Hyjal Summit, The Barrow Deeps (including optional Umbrinoth) and Onyxia. Search by boss, biome, creature type or item; filter by raid. Item links point to Wowhead Forever Live.
+
+Area flags come from [Forever Sync's published client-file datamine](https://foreversync.app/raids/biome-gear); they have not been independently validated in game. Solid tags are published area mappings. Dashed tags are inferred boss-room matches and only appear in the collapsed conditional shortlist, never as confirmed activation. Creature type and biome are separate; Snowy does not erase Forest, and Onyxia's room is not labelled Volcanic from its appearance.
+
+Mage usage is sourced from [Archon / Warcraft Logs](https://www.archon.gg/wow-forever/articles/news/wow-forever-phase-1-raids-on-warcraft-logs). Direct live access required human verification during research, so the table explicitly uses **public search-index snapshots**, not inspected live reports. Each available boss row includes its source URL, spec/faction, cohort, 14-day window, parse count when available, and index crawl label as seen on 22 Dec 2026. Mixed factions/specs and tiny samples are labelled. Missing evidence is not zero usage; popularity is not simulated BiS. The shortlist is not exhaustive and does not replace comparing hit, crit, set bonuses or proc uptime against your actual set.
+
+This dataset is **manual research dated 22 Dec 2026**. The twice-daily workflow refreshes auction prices only. Update the research separately after hotfixes or new evidence. No private combat logs, account information or player identifiers are published.
 
 ## Prices and arithmetic
 
