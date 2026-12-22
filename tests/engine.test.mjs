@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {quote,money,materialCost,compare,change} from '../site/engine.mjs';
+const catalog=JSON.parse(readFileSync(new URL('../site/data/catalog.json',import.meta.url)));
+const fixture={quotes:{13463:{min:4000},13465:{min:400},8925:{min:400},13454:{min:10000},6359:{min:100},3371:{min:10},6371:{min:200},3356:{min:100},3372:{min:40},6373:{min:1000}}};
+test('unknown alchemist fee stays unknown, with exact break-even amount',()=>{const r=compare(catalog.items.find(i=>i.id===13454),fixture,catalog);assert.equal(r.cost,8800);assert.equal(r.saving,1200);assert.equal(r.feeKnown,false);assert.equal(r.headroom,1200);assert.equal(r.percent,12);});
+test('known fee changes actual recommendation',()=>{const r=compare(catalog.items.find(i=>i.id===13454),fixture,catalog,1300);assert.equal(r.saving,-100);assert.equal(r.advice,'Buy finished');});
+test('missing ingredient does not become zero or a carried-forward quote',()=>{const x=structuredClone(fixture);delete x.quotes[8925];const r=compare(catalog.items.find(i=>i.id===13454),x,catalog);assert.equal(r.cost,null);assert.equal(r.saving,null);assert.equal(quote(x,8925),null);});
+test('two Fire Oil per subcraft correctly halves raw cost per oil',()=>{assert.equal(materialCost(6371,fixture,catalog),105);const r=compare(catalog.items.find(i=>i.id===6373),fixture,catalog);assert.equal(r.cost,350);});
+test('buy Fire Oil if it is cheaper than its raw inputs',()=>{const x=structuredClone(fixture);x.quotes[6371].min=50;assert.equal(materialCost(6371,x,catalog),50);});
+test('vendor overrides replace AH quote, including an explicit zero',()=>{assert.equal(compare(catalog.items.find(i=>i.id===13454),fixture,catalog,0,{8925:0}).cost,8400);});
+test('oil is costed per five-charge bottle and uses own profession',()=>{const x={quotes:{16204:{min:100},4625:{min:50},8925:{min:100},20750:{min:1000}}};const item=catalog.items.find(i=>i.id===20750);assert.equal(item.charges,5);const r=compare(item,x,catalog);assert.equal(r.cost,500);assert.equal(r.saving,500);assert.equal(r.fee,0);});
+test('noncraftable selected scroll has no fictional material cost',()=>{const x=compare(catalog.items.find(i=>i.id===277493),{quotes:{277493:{min:900}}},catalog);assert.equal(x.cost,null);assert.equal(x.advice,'Buy finished');});
+test('catalog scope matches 14 selections, no unrelated consumables',()=>{assert.equal(catalog.items.length,14);assert.equal(new Set(catalog.items.map(i=>i.id)).size,14);});
+test('money and changes handle zero and missing values',()=>{assert.equal(money(0),'0c');assert.equal(money(177850),'17g 78s 50c');assert.equal(change(50,100),-50);assert.equal(change(null,100),null);});

@@ -1,0 +1,410 @@
+{
+  "market": "WoW Forever / EU / PvP / Horde",
+  "recipeCheckedAt": "2026-12-21",
+  "items": [
+    {
+      "id": 13512,
+      "name": "Flask of Supreme Power",
+      "category": "Flask",
+      "profession": "Alchemy",
+      "symbol": "✦",
+      "recipe": {
+        "inputs": [
+          [
+            13463,
+            20
+          ],
+          [
+            13465,
+            6
+          ],
+          [
+            13468,
+            1
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 13454,
+      "name": "Greater Arcane Elixir",
+      "category": "Spell power",
+      "profession": "Alchemy",
+      "symbol": "⌁",
+      "recipe": {
+        "inputs": [
+          [
+            13463,
+            2
+          ],
+          [
+            13465,
+            1
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 13452,
+      "name": "Elixir of the Mongoose",
+      "category": "Critical strike",
+      "profession": "Alchemy",
+      "symbol": "⌁",
+      "recipe": {
+        "inputs": [
+          [
+            13465,
+            2
+          ],
+          [
+            13466,
+            2
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 6373,
+      "name": "Elixir of Fire Power",
+      "category": "Fire power",
+      "profession": "Alchemy",
+      "symbol": "⌁",
+      "recipe": {
+        "inputs": [
+          [
+            6371,
+            2
+          ],
+          [
+            3356,
+            1
+          ],
+          [
+            3372,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 250341,
+      "name": "Greater Mageblood Elixir",
+      "category": "Mana regeneration",
+      "profession": "Alchemy",
+      "symbol": "⌁",
+      "recipe": {
+        "inputs": [
+          [
+            8839,
+            2
+          ],
+          [
+            8836,
+            1
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 250329,
+      "name": "Elixir of the Phalanx",
+      "category": "Optional survival",
+      "profession": "Alchemy",
+      "symbol": "⌁",
+      "recipe": {
+        "inputs": [
+          [
+            13464,
+            2
+          ],
+          [
+            8838,
+            2
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 13933,
+      "name": "Lobster Stew",
+      "category": "Food",
+      "profession": "Cooking",
+      "symbol": "✧",
+      "recipe": {
+        "inputs": [
+          [
+            13888,
+            1
+          ],
+          [
+            159,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 20750,
+      "name": "Wizard Oil",
+      "category": "Weapon oil",
+      "profession": "Enchanting",
+      "symbol": "✧",
+      "recipe": {
+        "inputs": [
+          [
+            16204,
+            3
+          ],
+          [
+            4625,
+            2
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      },
+      "charges": 5
+    },
+    {
+      "id": 277500,
+      "name": "Scroll of Imbue Greater Flame",
+      "category": "Staff imbue",
+      "profession": null,
+      "symbol": "✧",
+      "recipe": null
+    },
+    {
+      "id": 277493,
+      "name": "Scroll of Cat Familiar",
+      "category": "Familiar",
+      "profession": null,
+      "symbol": "✧",
+      "recipe": null
+    },
+    {
+      "id": 21151,
+      "name": "Rumsey Rum Black Label",
+      "category": "Stamina",
+      "profession": null,
+      "symbol": "✧",
+      "recipe": null
+    },
+    {
+      "id": 13444,
+      "name": "Major Mana Potion",
+      "category": "Mana potion",
+      "profession": "Alchemy",
+      "symbol": "⌁",
+      "recipe": {
+        "inputs": [
+          [
+            13463,
+            2
+          ],
+          [
+            13467,
+            1
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 250937,
+      "name": "Major Spellblasting Potion",
+      "category": "Burst potion",
+      "profession": "Alchemy",
+      "symbol": "⌁",
+      "recipe": {
+        "inputs": [
+          [
+            13463,
+            2
+          ],
+          [
+            13465,
+            1
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    },
+    {
+      "id": 250954,
+      "name": "Potion of Elemental Purging",
+      "category": "Elemental targets",
+      "profession": "Alchemy",
+      "symbol": "⌁",
+      "recipe": {
+        "inputs": [
+          [
+            4625,
+            2
+          ],
+          [
+            3819,
+            2
+          ],
+          [
+            8925,
+            1
+          ]
+        ],
+        "output": 1
+      }
+    }
+  ],
+  "materials": [
+    {
+      "id": 13463,
+      "name": "Dreamfoil",
+      "category": "Herb"
+    },
+    {
+      "id": 13465,
+      "name": "Mountain Silversage",
+      "category": "Herb"
+    },
+    {
+      "id": 13468,
+      "name": "Black Lotus",
+      "category": "Herb"
+    },
+    {
+      "id": 13466,
+      "name": "Plaguebloom",
+      "category": "Herb"
+    },
+    {
+      "id": 3356,
+      "name": "Kingsblood",
+      "category": "Herb"
+    },
+    {
+      "id": 8839,
+      "name": "Blindweed",
+      "category": "Herb"
+    },
+    {
+      "id": 8836,
+      "name": "Arthas' Tears",
+      "category": "Herb"
+    },
+    {
+      "id": 13464,
+      "name": "Golden Sansam",
+      "category": "Herb"
+    },
+    {
+      "id": 8838,
+      "name": "Sungrass",
+      "category": "Herb"
+    },
+    {
+      "id": 13467,
+      "name": "Icecap",
+      "category": "Herb"
+    },
+    {
+      "id": 4625,
+      "name": "Firebloom",
+      "category": "Herb"
+    },
+    {
+      "id": 3819,
+      "name": "Wintersbite",
+      "category": "Herb"
+    },
+    {
+      "id": 6371,
+      "name": "Fire Oil",
+      "category": "Intermediate",
+      "recipe": {
+        "inputs": [
+          [
+            6359,
+            2
+          ],
+          [
+            3371,
+            1
+          ]
+        ],
+        "output": 2
+      }
+    },
+    {
+      "id": 6359,
+      "name": "Firefin Snapper",
+      "category": "Fish"
+    },
+    {
+      "id": 3371,
+      "name": "Empty Vial",
+      "category": "Vendor supply"
+    },
+    {
+      "id": 3372,
+      "name": "Leaded Vial",
+      "category": "Vendor supply"
+    },
+    {
+      "id": 8925,
+      "name": "Crystal Vial",
+      "category": "Vendor supply"
+    },
+    {
+      "id": 13888,
+      "name": "Darkclaw Lobster",
+      "category": "Fish"
+    },
+    {
+      "id": 159,
+      "name": "Refreshing Spring Water",
+      "category": "Vendor supply"
+    },
+    {
+      "id": 16204,
+      "name": "Illusion Dust",
+      "category": "Enchanting material"
+    }
+  ]
+}

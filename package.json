@@ -1,0 +1,1 @@
+{"name":"fire-mage-raid-desk","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs","preview":"python -m http.server 8765 --directory site"}}
