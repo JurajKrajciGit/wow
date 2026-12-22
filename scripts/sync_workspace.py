@@ -58,6 +58,15 @@ def export(workspace):
     materials=[{'id':id,'name':name,'category':cat,**({'recipe':{'inputs':[(6359,2),(3371,1)],'output':2}} if id==6371 else {})} for id,(name,cat) in MATERIALS.items()]
     baseline={str(q['id']):{'min':q['screenshot_min_copper'],'date':raw['baseline']['date'],'source':'User Auctionator screenshot; capture time unknown'} for q in raw.get('baseline',{}).get('herbs',[]) if q['id'] in allowed}
     target=REPO/'site'/'data';target.mkdir(parents=True,exist_ok=True)
+    # Cloud collection can add checks that do not exist in the old local source.
+    # Keep every saved observation immutable when importing a local history.
+    published=target/'history.json'
+    if published.exists():
+        existing=json.loads(published.read_text(encoding='utf-8-sig'))
+        by_time={c['observedAt']:c for c in existing.get('checks',[])}
+        for check in checks:
+            by_time.setdefault(check['observedAt'],check)
+        checks=sorted(by_time.values(),key=lambda c:c['observedAt'])
     for name,obj in [('catalog.json',{'market':'WoW Forever / EU / PvP / Horde','recipeCheckedAt':'2026-12-21','items':items,'materials':materials}),('history.json',{'schemaVersion':1,'baseline':baseline,'checks':checks})]:
         (target/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(f'Exported {len(items)} selected consumables, {len(materials)} materials and {len(checks)} checks.')

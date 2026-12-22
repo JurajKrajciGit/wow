@@ -47,7 +47,7 @@ function render(){
   $('#view-title').textContent='A source for every observation';$('#view-description').textContent='Keep the market scan separate from when the check was made.';
   heads=['Check made · Prague','Underlying auction scan','Observation','Source'];
   rows=checks.map(c=>`<tr><td>${esc(date(c.observedAt))}<span class="subtext">${esc(c.observedAt)}</span></td><td>${esc(c.scanAt?date(c.scanAt):c.scanLabel||'Not recorded')}<span class="subtext">${esc(c.scanAt||'Source display label only')}</span></td><td><span class="badge ${c.recheck?'wait':'neutral'}">${c.recheck?'Same scan recheck':'Saved observation'}</span><span class="subtext">${Object.keys(c.quotes).length} priced items</span></td><td><a class="source-link" href="${url(c.source)}" target="_blank" rel="noopener">Open auction source ↗</a></td></tr>`);
-  foot='This public site displays saved observations exported from your local price history. Scheduled local checks update the dataset and publish it. It does not claim to fetch live auction prices in your browser. Reference design: kompicka.github.io/raid-consumable-demand/; data and recipe scope are your own.';
+  foot='GitHub Actions collects your selected-item prices and publishes new checks at 08:00 and 20:00 Europe/Prague (GitHub may delay a run). No local computer or approval clicks are needed. Earlier checks were imported from your local history. Prices shown are saved scans, not live browser quotes. Reference design: kompicka.github.io/raid-consumable-demand/; data and recipe scope are your own.';
  }
  $('#table-container').innerHTML=table(heads,rows,view==='history'?'history-table':'');$('#table-footnote').textContent=foot;
 }

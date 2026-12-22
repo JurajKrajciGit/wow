@@ -27,7 +27,15 @@ npm run preview
 
 Open http://localhost:8765. The served directory is [site/](./site/).
 
-## Update from the local source of truth
+## Automatic sync — no local approval clicks
+
+GitHub Actions collects prices and publishes this site at **08:00 and 20:00 Europe/Prague**, including daylight-saving changes. GitHub may delay scheduled runs during high load. It runs on GitHub's runner, so the computer and local agent do not need to be on. A single repository-scoped `GITHUB_TOKEN` saves the new price check and deploys Pages. No personal token, browser cookies, API key or third-party secret is used.
+
+The collector uses the same public JSON price origin observed in wow.gg's page, requests only the 34 selected supplies/materials, validates the market/timestamps/prices, and appends a check without modifying prior observations. This feed is a website implementation detail and may change; a feed failure fails the workflow and leaves the existing site/history intact. Do not silently substitute prices from another market. The alternate site remains available for manual cross-checks.
+
+To sync immediately: **Actions → Publish raid dashboard → Run workflow**. Routine scheduled runs require no approval clicks. Check failures in the Actions run log. All fetched prices remain timestamped and the dashboard warns when they are stale. A data commit and the Pages deployment happen in the same workflow because `GITHUB_TOKEN` pushes do not trigger another workflow.
+
+## Import from the local source of truth
 
 The original workspace (one folder above this checkout) contains `fire-mage-consumables.md` and `consumable-price-history.json`. The export is deliberately limited to selected consumables, their ingredients and price checks:
 
@@ -39,6 +47,6 @@ git commit -m "Update saved consumable price checks"
 git push origin main
 ```
 
-Use `--workspace PATH` for a different source folder. The export validates that the master list still matches the reviewed catalog and fails rather than silently publishing wrong recipes. If recipes change, update [scripts/sync_workspace.py](./scripts/sync_workspace.py) after checking the authoritative recipe source. The raw local observations are never modified by export.
+Use `--workspace PATH` for a different source folder. The export validates that the master list still matches the reviewed catalog and fails rather than silently publishing wrong recipes. If recipes change, update [scripts/sync_workspace.py](./scripts/sync_workspace.py) after checking the authoritative recipe source. The exporter merges checks by observation time so cloud observations are not lost. The raw local observations are never modified by export. Pull the repository first before importing local observations.
 
-GitHub Pages deploys [site/](./site/) on pushes to `main` through [the deployment workflow](./.github/workflows/pages.yml). Local scheduled price checks can run the export and publish updated data after completing a check. This repository does not introduce another background schedule.
+GitHub Pages deploys [site/](./site/) on pushes to `main` and after scheduled/manual collection through [the deployment workflow](./.github/workflows/pages.yml). The former duplicate local-agent sync is disabled after a successful cloud test.
