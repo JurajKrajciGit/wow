@@ -3,7 +3,7 @@ export function money(value){if(value===null||value===undefined||!Number.isFinit
 export function change(now,before){return Number.isFinite(now)&&Number.isFinite(before)&&before>0?(now-before)/before*100:null;}
 export function materialCost(id,check,catalog,overrides={},seen=new Set()){
  if(seen.has(id))return null;
- const next=new Set([...seen,id]), direct=Number.isFinite(overrides[id])?overrides[id]:quote(check,id)?.min;
+ const next=new Set([...seen,id]), direct=Number.isFinite(overrides[id])?overrides[id]:(VENDOR_DEFAULTS[id]??quote(check,id)?.min);
  const recipe=catalog.materials.find(x=>x.id===id)?.recipe;
  if(!recipe)return direct??null;
  const costs=recipe.inputs.map(([item,n])=>{const c=materialCost(item,check,catalog,overrides,next);return c===null?null:c*n;});
@@ -23,3 +23,11 @@ export function compare(item,check,catalog,fee=null,overrides={}){
  else if(finished===null&&cost!==null){advice='Craft price only';kind='wait';}
  return {finished,cost,headroom,saving,percent,feeKnown,advice,kind,fee:effectiveFee};
 }
+// Base vendor cost in copper PER ITEM, before reputation discounts.
+// Crystal/Leaded/Empty Vials and Spring Water are sold in packs of five:
+// 25s / 2s / 20c / 25c per pack respectively. Checked 22 Dec 2026:
+// https://www.wowhead.com/forever/item=8925
+// https://www.wowhead.com/forever/item=3372
+// https://www.wowhead.com/forever/item=3371
+// https://www.wowhead.com/forever/npc=3186/kwaii
+export const VENDOR_DEFAULTS=Object.freeze({8925:500,3372:40,3371:4,159:5});
