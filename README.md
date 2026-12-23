@@ -48,6 +48,12 @@ The collector uses the same public JSON price origin observed in wow.gg's page, 
 
 To sync immediately: **Actions → Publish raid dashboard → Run workflow**. Routine scheduled runs require no approval clicks. Check failures in the Actions run log. All fetched prices remain timestamped and the dashboard warns when they are stale. A data commit and the Pages deployment happen in the same workflow because `GITHUB_TOKEN` pushes do not trigger another workflow.
 
+### Scan on demand from the dashboard
+
+Click **Scan now** beside the latest check. It opens this repository's workflow in a new GitHub tab. Choose **Run workflow**, leave **main** selected, then confirm **Run workflow** (sign in to GitHub if asked). Back on the dashboard, the status panel watches public run status and published history every 30 seconds for up to 20 minutes, automatically updating all price tables when a newer saved check appears. **Check result** checks immediately; **Stop watching** stops polling, not the GitHub job.
+
+Opening the workflow does not itself dispatch a scan. GitHub requires repository write access for a manual run. The auction origin does not allow browser requests from this GitHub Pages origin, so collection stays in the existing authenticated GitHub Actions workflow. No GitHub token is embedded, requested or stored by the dashboard; no local agent or local approval prompts are needed. Public API rate limits fall back to checking published history. A refresh checks the latest available source snapshot; it cannot force Blizzard or the source to perform a newer in-game auction scan. Repeated source scans remain labelled and prior cloud observations are preserved.
+
 ## Import from the local source of truth
 
 The original workspace (one folder above this checkout) contains `fire-mage-consumables.md` and `consumable-price-history.json`. The export is deliberately limited to selected consumables, their ingredients and price checks:

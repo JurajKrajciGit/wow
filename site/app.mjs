@@ -1,3 +1,4 @@
+import {setupScan} from './scan.mjs';
 import {raidView} from './raids.mjs';
 import {quote,money,change,compare,VENDOR_DEFAULTS} from './engine.mjs';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -81,6 +82,6 @@ async function main(){
   const fillVendorInputs=()=>document.querySelectorAll('[data-vendor]').forEach(input=>{input.value=(settings.vendors[input.dataset.vendor]??VENDOR_DEFAULTS[input.dataset.vendor])/100;});
   fillVendorInputs();
   document.querySelectorAll('[data-vendor]').forEach(input=>{const id=input.dataset.vendor;input.addEventListener('input',()=>{const v=input.valueAsNumber;if(Number.isFinite(v)&&v>=0)settings.vendors[id]=Math.round(v*100);else delete settings.vendors[id];persist();});input.addEventListener('blur',()=>{if(input.value==='')input.value=VENDOR_DEFAULTS[id]/100;});});
-  $('#reset-settings').addEventListener('click',()=>{settings={fee:null,vendors:{},vendorDefaultsVersion:1};fee.value='';fillVendorInputs();persist();});const initialTab=[...document.querySelectorAll('.tab')].find(b=>b.dataset.view===location.hash.slice(1));if(initialTab)initialTab.click();else render();
+  $('#reset-settings').addEventListener('click',()=>{settings={fee:null,vendors:{},vendorDefaultsVersion:1};fee.value='';fillVendorInputs();persist();});setupScan({getHistory:()=>history,onHistory:next=>{history=next;render();}});const initialTab=[...document.querySelectorAll('.tab')].find(b=>b.dataset.view===location.hash.slice(1));if(initialTab)initialTab.click();else render();
  }catch(error){$('#notice').textContent='Could not load the saved price data. Try reloading, or download the history using the footer link.';$('#table-container').innerHTML='<p class="empty">Price data unavailable. No buying recommendation can be made.</p>';console.error(error);}
 }main();
