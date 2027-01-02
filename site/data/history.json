@@ -5347,6 +5347,221 @@
           "unitsAtMin": 18
         }
       }
+    },
+    {
+      "observedAt": "2027-01-02T00:24:38Z",
+      "scanAt": "2027-01-02T00:16:01.000Z",
+      "scanLabel": null,
+      "source": "https://wow.gg/auction-house/forever?region=eu&ruleset=pvp&faction=horde",
+      "recheck": false,
+      "stale": false,
+      "collector": "GitHub Actions",
+      "quotes": {
+        "159": {
+          "min": 8,
+          "median": 110,
+          "quantity": 2135,
+          "unitsAtMin": 934
+        },
+        "3356": {
+          "min": 101,
+          "median": 219,
+          "quantity": 5770,
+          "unitsAtMin": 1
+        },
+        "3371": {
+          "min": 7,
+          "median": 16,
+          "quantity": 12158,
+          "unitsAtMin": 2199
+        },
+        "3372": {
+          "min": 58,
+          "median": 60,
+          "quantity": 2323,
+          "unitsAtMin": 264
+        },
+        "3819": {
+          "min": 2043,
+          "median": 2288,
+          "quantity": 5591,
+          "unitsAtMin": 14
+        },
+        "4625": {
+          "min": 995,
+          "median": 999,
+          "quantity": 3477,
+          "unitsAtMin": 64
+        },
+        "6359": {
+          "min": 200,
+          "median": 240,
+          "quantity": 6055,
+          "unitsAtMin": 422
+        },
+        "6371": {
+          "min": 320,
+          "median": 381,
+          "quantity": 7645,
+          "unitsAtMin": 2
+        },
+        "6373": {
+          "min": 898,
+          "median": 1257,
+          "quantity": 3409,
+          "unitsAtMin": 506
+        },
+        "8836": {
+          "min": 979,
+          "median": 1192,
+          "quantity": 8940,
+          "unitsAtMin": 4
+        },
+        "8838": {
+          "min": 857,
+          "median": 970,
+          "quantity": 7119,
+          "unitsAtMin": 11
+        },
+        "8839": {
+          "min": 1048,
+          "median": 2358,
+          "quantity": 8547,
+          "unitsAtMin": 1
+        },
+        "8925": {
+          "min": 449,
+          "median": 450,
+          "quantity": 10990,
+          "unitsAtMin": 1863
+        },
+        "13444": {
+          "min": 9990,
+          "median": 10549,
+          "quantity": 3078,
+          "unitsAtMin": 101
+        },
+        "13452": {
+          "min": 4023,
+          "median": 4146,
+          "quantity": 4026,
+          "unitsAtMin": 128
+        },
+        "13454": {
+          "min": 9848,
+          "median": 9849,
+          "quantity": 721,
+          "unitsAtMin": 179
+        },
+        "13463": {
+          "min": 3821,
+          "median": 4000,
+          "quantity": 21091,
+          "unitsAtMin": 20
+        },
+        "13464": {
+          "min": 1253,
+          "median": 1444,
+          "quantity": 8632,
+          "unitsAtMin": 73
+        },
+        "13465": {
+          "min": 445,
+          "median": 544,
+          "quantity": 5910,
+          "unitsAtMin": 61
+        },
+        "13466": {
+          "min": 1220,
+          "median": 1244,
+          "quantity": 7263,
+          "unitsAtMin": 20
+        },
+        "13467": {
+          "min": 1052,
+          "median": 1168,
+          "quantity": 7354,
+          "unitsAtMin": 63
+        },
+        "13468": {
+          "min": 54909,
+          "median": 57699,
+          "quantity": 2831,
+          "unitsAtMin": 12
+        },
+        "13512": {
+          "min": 150498,
+          "median": 154000,
+          "quantity": 690,
+          "unitsAtMin": 2
+        },
+        "13888": {
+          "min": 1200,
+          "median": 1399,
+          "quantity": 7668,
+          "unitsAtMin": 442
+        },
+        "13933": {
+          "min": 1137,
+          "median": 1142,
+          "quantity": 14287,
+          "unitsAtMin": 544
+        },
+        "16204": {
+          "min": 3751,
+          "median": 4198,
+          "quantity": 8951,
+          "unitsAtMin": 270
+        },
+        "20750": {
+          "min": 13100,
+          "median": 16799,
+          "quantity": 1610,
+          "unitsAtMin": 142
+        },
+        "21151": {
+          "min": 5599,
+          "median": 6197,
+          "quantity": 2431,
+          "unitsAtMin": 58
+        },
+        "250329": {
+          "min": 5543,
+          "median": 5611,
+          "quantity": 5341,
+          "unitsAtMin": 20
+        },
+        "250341": {
+          "min": 6570,
+          "median": 7097,
+          "quantity": 5199,
+          "unitsAtMin": 1245
+        },
+        "250937": {
+          "min": 9494,
+          "median": 10200,
+          "quantity": 3798,
+          "unitsAtMin": 85
+        },
+        "250954": {
+          "min": 7908,
+          "median": 7923,
+          "quantity": 1192,
+          "unitsAtMin": 30
+        },
+        "277493": {
+          "min": 8699,
+          "median": 10140,
+          "quantity": 1728,
+          "unitsAtMin": 25
+        },
+        "277500": {
+          "min": 115,
+          "median": 297,
+          "quantity": 901,
+          "unitsAtMin": 51
+        }
+      }
     }
   ]
 }
